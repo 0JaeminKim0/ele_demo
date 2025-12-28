@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>승강기 AI 판단 보조 시스템 | 데모</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo" id="logoBtn" title="처음으로">
+                <i class="fas fa-elevator"></i>
+                <span>승강기 AI 판단 보조</span>
+            </div>
+            <button class="reset-btn" id="resetBtn" title="새 대화">
+                <i class="fas fa-redo-alt"></i>
+                <span>새 대화</span>
+            </button>
+            <div class="demo-badge">
+                <i class="fas fa-flask"></i>
+                <span>데모 모드</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-container">
+        <!-- Chat Container -->
+        <div class="chat-container" id="chatContainer">
+            <!-- Welcome Message -->
+            <div class="welcome-section" id="welcomeSection">
+                <div class="welcome-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h1>승강기 AI 판단 보조 시스템</h1>
+                <p class="welcome-desc">
+                    현장에서 함부로 단정하지 않고, 판단과 책임 경계를 아는 AI입니다.<br>
+                    질문을 입력하거나 이미지를 업로드해 주세요.
+                </p>
+                
+                <!-- Image Upload Options -->
+                <div class="sample-questions">
+                    <!-- Image Upload Options -->
+                    <div class="image-upload-section">
+                        <h3><i class="fas fa-camera"></i> 이미지로 판단 요청</h3>
+                        <div class="upload-buttons">
+                            <button type="button" class="upload-btn" id="uploadNumberPlate">
+                                <i class="fas fa-id-card"></i>
+                                <span>번호판 사진 업로드</span>
+                                <small>관리주체용 상태 판단</small>
+                            </button>
+                            <button type="button" class="upload-btn" id="uploadControlPanel">
+                                <i class="fas fa-cogs"></i>
+                                <span>승강기 부품 사진 업로드</span>
+                                <small>안전검사 업무용</small>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Chat Messages Area -->
+            <div class="messages-area" id="messagesArea">
+                <!-- Messages will be dynamically inserted here -->
+            </div>
+        </div>
+        
+        <!-- Input Area -->
+        <div class="input-area">
+            <div class="input-container">
+                <div class="input-actions">
+                    <button class="action-btn" id="attachBtn" title="이미지 첨부">
+                        <i class="fas fa-paperclip"></i>
+                    </button>
+                </div>
+                <input type="text" id="userInput" placeholder="질문을 입력하세요..." autocomplete="off">
+                <button class="send-btn" id="sendBtn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+            <div class="input-hint">
+                <span><i class="fas fa-info-circle"></i> 시나리오 필요 데이터만 학습된 상태입니다</span>
+            </div>
+        </div>
+    </main>
+
+    <!-- Image Upload Dropdown Menu -->
+    <div class="upload-dropdown" id="uploadDropdown">
+        <button class="dropdown-item" data-type="NUMBER_PLATE">
+            <i class="fas fa-id-card"></i>
+            <div>
+                <strong>번호판 사진</strong>
+                <small>관리주체용 상태 판단</small>
+            </div>
+        </button>
+        <button class="dropdown-item" data-type="CONTROL_PANEL">
+            <i class="fas fa-cogs"></i>
+            <div>
+                <strong>승강기 부품 사진</strong>
+                <small>안전검사 업무용</small>
+            </div>
+        </button>
+    </div>
+
+    <!-- Modal Container -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="modal">
+            <div class="modal-header">
+                <h2 id="modalTitle">모달 제목</h2>
+                <button class="modal-close" id="modalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Modal content will be dynamically inserted here -->
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn primary" id="modalConfirm">확인</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">알림 설정이 완료되었습니다.</span>
+    </div>
+
+    <!-- Hidden File Inputs -->
+    <input type="file" id="numberPlateFileInput" accept="image/*" style="display: none;">
+    <input type="file" id="controlPanelFileInput" accept="image/*" style="display: none;">
+
+    <!-- Scripts -->
+    <script src="js/scenarios.js"></script>
+    <script src="js/popups.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
